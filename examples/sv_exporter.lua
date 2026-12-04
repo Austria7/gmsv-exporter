@@ -24,7 +24,7 @@ local function UpdateJobs()
 	if table.IsEmpty(pendingJobs) then return end
 
 	local teamCounts = {}
-	for ply in player.Iterator() do
+	for _, ply in player.Iterator() do
 		local job = Team(ply)
 		if pendingJobs[job] then
 			teamCounts[job] = (teamCounts[job] or 0) + 1
@@ -43,8 +43,8 @@ local modules = {
 	["entities"] = {
 		default = true,
 		enable = function()
-			for k, v in ents.Iterator() do
-				Prometheus.IncreaseCounter("entities", {serverName, GetClass(v)}, 1)
+			for _, ent in ents.Iterator() do
+				Prometheus.IncreaseCounter("entities", {serverName, GetClass(ent)}, 1)
 			end
 
 			hook.Add("OnEntityCreated", "Exporter_Entities", function(ent)
